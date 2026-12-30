@@ -9,7 +9,7 @@ addr="16 rue des Fontaines<br>56100 Lorient"
 maps="https://www.google.com/maps/dir/?api=1&destination=16+Rue+des+Fontaines+56100+Lorient+France"
 def page(key,title,body):
  nav=''.join(f'<a href="{k}.html" class="{"active" if key==k else ""}">{v}</a>' for k,v in pages.items())
- Path('dist/'+key+'.html').write_text(f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>{title} · Bécot House Lorient</title><link rel="stylesheet" href="style.css"></head><body>
+ Path(key+'.html').write_text(f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>{title} · Bécot House Lorient</title><link rel="stylesheet" href="style.css"></head><body>
 <header><div class="wrap"><a class="brand" href="index.html">Bécot House</a><nav id="nav">{nav}</nav>{insta()}<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><a href="index.html" class="brand">Bécot House</a><a href="contact.html">{addr}</a>{mail}{insta('@becothouse_lorient')}</div><small>Maquette indépendante · Visuels générés et sélection de produits à titre illustratif</small></footer>
